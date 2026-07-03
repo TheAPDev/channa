@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Channa 💜</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple-deep:#2b1c49;
+    --purple-deeper:#20142f;
+    --plum-dark:#1a0f28;
+    --plum-darkest:#120a1d;
+    --lavender:#c6a9e0;
+    --lavender-soft:#a98cc4;
+    --warm-white:#f5efe4;
+    --warm-white-dim:#d9d0c2;
+    --gold:#cda86a;
+    --gold-soft:#e3c894;
+    --gold-line: rgba(205,168,106,0.35);
+    --paper:#f4ecda;
+    --paper-shadow: rgba(0,0,0,0.55);
+    --serif-head:'Cormorant Garamond', serif;
+    --serif-body:'EB Garamond', serif;
+    --hand:'Caveat', cursive;
+    --ui:'Inter', sans-serif;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html,body{
+    height:100%;
+    background: radial-gradient(ellipse at 50% 0%, var(--purple-deep) 0%, var(--plum-dark) 55%, var(--plum-darkest) 100%);
+    color: var(--warm-white);
+    font-family: var(--serif-body);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  ::selection{ background: var(--lavender); color: var(--plum-darkest); }
+
+  button{ font-family: var(--ui); border:none; background:none; cursor:pointer; color:inherit; }
+
+  a{ color: var(--gold-soft); }
+
+  /* ---------- background ambience ---------- */
+  #particles{
+    position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+  }
+  .particle{
+    position:absolute; bottom:-10px; border-radius:50%;
+    background: radial-gradient(circle, rgba(230,210,255,0.9) 0%, rgba(230,210,255,0) 70%);
+    opacity:0; animation: floatUp linear infinite;
+  }
+  @keyframes floatUp{
+    0%{ transform: translateY(0) translateX(0); opacity:0; }
+    10%{ opacity:0.6; }
+    90%{ opacity:0.35; }
+    100%{ transform: translateY(-110vh) translateX(var(--drift, 20px)); opacity:0; }
+  }
+
+  .vignette{
+    position:fixed; inset:0; pointer-events:none; z-index:1;
+    box-shadow: inset 0 0 18vw rgba(0,0,0,0.55);
+  }
+
+  /* ---------- page shell ---------- */
+  .page{
+    position:fixed; inset:0; z-index:5;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding: 8vh 6vw;
+    opacity:0; pointer-events:none;
+    transform: translateY(14px);
+    transition: opacity 1s ease, transform 1s ease;
+    overflow-y:auto;
+  }
+  .page.active{ opacity:1; pointer-events:auto; transform: translateY(0); }
+
+  .eyebrow{
+    font-family: var(--ui); letter-spacing:0.35em; text-transform:uppercase;
+    font-size:11px; color: var(--gold-soft); opacity:0.85; margin-bottom:18px; text-align:center;
+  }
+
+  .btn{
+    font-family: var(--ui); font-weight:600; letter-spacing:0.06em; font-size:13px;
+    text-transform:uppercase; padding:15px 38px; border-radius:100px;
+    border:1px solid var(--gold-line); color: var(--warm-white);
+    background: linear-gradient(180deg, rgba(198,169,224,0.06), rgba(198,169,224,0.0));
+    transition: all .45s cubic-bezier(.2,.8,.2,1);
+    position:relative;
+  }
+  .btn:hover{
+    border-color: var(--gold-soft);
+    box-shadow: 0 0 28px rgba(205,168,106,0.28);
+    transform: translateY(-2px);
+    background: linear-gradient(180deg, rgba(198,169,224,0.14), rgba(198,169,224,0.02));
+  }
+  .btn:active{ transform: translateY(0px) scale(.98); }
+
+  .btn-gold{
+    border-color: var(--gold);
+    background: linear-gradient(180deg, rgba(205,168,106,0.16), rgba(205,168,106,0.02));
+  }
+
+  .divider{
+    width:64px; height:1px; margin: 22px auto;
+    background: linear-gradient(90deg, transparent, var(--gold-line), transparent);
+  }
+
+  /* ============ PAGE 1 : WARNING ============ */
+  .warning-card{
+    max-width:460px; width:100%;
+    background: linear-gradient(180deg, rgba(43,28,73,0.55), rgba(26,15,40,0.7));
+    border: 1px solid var(--gold-line);
+    border-radius: 18px;
+    padding: 46px 38px 38px;
+    text-align:center;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.04);
+    animation: cardIn 1.1s cubic-bezier(.2,.8,.2,1);
+  }
+  @keyframes cardIn{
+    from{ opacity:0; transform: translateY(24px) scale(.98); }
+    to{ opacity:1; transform: translateY(0) scale(1); }
+  }
+  .warning-icon{ font-size:30px; margin-bottom:10px; filter: drop-shadow(0 0 12px rgba(205,168,106,0.4)); }
+  .warning-card h1{
+    font-family: var(--serif-head); font-weight:600; font-size:30px;
+    color: var(--warm-white); letter-spacing:0.02em; margin-bottom:6px;
+  }
+  .warning-sub{ font-size:15px; color: var(--warm-white-dim); margin-bottom:20px; font-style:italic; }
+  .warning-list{ list-style:none; text-align:left; margin: 0 auto 26px; max-width:340px; }
+  .warning-list li{
+    font-size:16px; line-height:1.65; color: var(--warm-white);
+    padding-left:20px; position:relative; margin-bottom:10px;
+  }
+  .warning-list li::before{
+    content:'✦'; position:absolute; left:0; top:2px; color: var(--gold-soft); font-size:11px;
+  }
+  .warning-btns{ display:flex; gap:16px; justify-content:center; margin-top:8px; flex-wrap:wrap; }
+
+  .btn-flip{ transition: all .5s cubic-bezier(.2,.9,.3,1.2); }
+  .btn-flip.flipped{
+    animation: flipPulse .55s ease;
+    border-color: var(--gold);
+    box-shadow: 0 0 30px rgba(205,168,106,0.35);
+  }
+  @keyframes flipPulse{
+    0%{ transform: scale(1) rotateX(0deg); }
+    45%{ transform: scale(1.08) rotateX(90deg); }
+    100%{ transform: scale(1) rotateX(0deg); }
+  }
+
+  /* ============ PAGE 2 : TEASE ============ */
+  .tease-wrap{ max-width:560px; text-align:center; }
+  .tease-wrap p{
+    font-family: var(--serif-head); font-weight:500; font-style:italic;
+    font-size: clamp(22px, 3.4vw, 32px); line-height:1.6; color: var(--warm-white);
+    text-shadow: 0 0 30px rgba(198,169,224,0.15);
+    margin-bottom:40px;
+    white-space: pre-line;
+  }
+
+  /* ============ PAGE 3 : BOUQUET ============ */
+  .bouquet-wrap{ max-width:560px; text-align:center; display:flex; flex-direction:column; align-items:center; }
+  .bouquet-intro, .bouquet-outro{
+    font-size: clamp(16px,2.4vw,19px); line-height:1.75; color: var(--warm-white-dim);
+    white-space: pre-line; max-width:460px;
+  }
+  .bouquet-intro{ margin-bottom: 18px; }
+  .bouquet-outro{ margin-top:14px; font-style:italic; font-family: var(--serif-head); font-size: clamp(17px,2.6vw,21px); color: var(--warm-white); }
+
+  .bouquet-stage{ position:relative; width:300px; height:320px; margin: 6px auto; }
+  .bouquet-stage svg{ width:100%; height:100%; overflow:visible; }
+
+  .flower{ transform-origin: center; opacity:0; transform: scale(0); animation: bloom .7s cubic-bezier(.2,.8,.2,1.3) forwards; }
+  @keyframes bloom{ to{ opacity:1; transform: scale(1); } }
+
+  .wrap-fold{ opacity:0; transform: scale(.85) translateY(10px); transform-origin:50% 100%; animation: foldIn 1s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: 1.5s; }
+  @keyframes foldIn{ to{ opacity:1; transform: scale(1) translateY(0); } }
+
+  .ribbon-path{
+    stroke-dasharray: 340; stroke-dashoffset: 340;
+    animation: drawRibbon 1.1s ease forwards;
+    animation-delay: 2.1s;
+  }
+  @keyframes drawRibbon{ to{ stroke-dashoffset:0; } }
+
+  .ribbon-bow{ opacity:0; transform: scale(.6); transform-origin:center; animation: bowIn .6s cubic-bezier(.3,.9,.3,1.4) forwards; animation-delay: 3s; }
+  @keyframes bowIn{ to{ opacity:1; transform: scale(1); } }
+
+  .tag-group{ opacity:0; transform: translateY(-8px) rotate(-6deg); animation: tagIn .7s ease forwards; animation-delay: 3.4s; }
+  @keyframes tagIn{ to{ opacity:1; transform: translateY(0) rotate(-6deg); } }
+  .tag-text{ font-family: var(--hand); fill: var(--plum-darkest); font-size:12px; }
+
+  .petal{
+    position:absolute; top:20px; width:9px; height:12px; border-radius: 60% 10% 60% 10%;
+    background: linear-gradient(160deg, var(--lavender), var(--purple-deep));
+    opacity:0; pointer-events:none;
+    animation: petalFall linear forwards;
+  }
+  @keyframes petalFall{
+    0%{ opacity:0; transform: translate(0,0) rotate(0deg); }
+    8%{ opacity:0.85; }
+    100%{ opacity:0; transform: translate(var(--pdx,20px), 260px) rotate(var(--prot,180deg)); }
+  }
+
+  /* ============ PAGE 4 : JOURNAL ============ */
+  #page4{ justify-content:flex-start; padding-top: 8vh; }
+  .desk{
+    width:100%; max-width: 1040px;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(198,169,224,0.10), transparent 60%),
+      repeating-linear-gradient(90deg, #241531 0px, #241531 2px, #2a1938 2px, #2a1938 4px);
+    border-radius: 22px;
+    padding: 48px clamp(16px,4vw,56px) 60px;
+    box-shadow: inset 0 0 120px rgba(0,0,0,0.55);
+  }
+
+  .journal-heading{
+    text-align:center; font-family: var(--serif-head); font-size: clamp(24px,3.6vw,34px);
+    color: var(--gold-soft); margin-bottom: 34px; letter-spacing:0.02em;
+  }
+
+  .gallery{
+    display:grid; grid-template-columns: repeat(auto-fill, minmax(128px,1fr));
+    gap:22px 18px; margin-bottom:40px; max-width:920px; margin-left:auto; margin-right:auto;
+  }
+  .polaroid{
+    background: var(--paper); border-radius: 3px; padding: 10px 10px 16px;
+    box-shadow: 0 14px 26px rgba(0,0,0,0.45), 0 2px 4px rgba(0,0,0,0.3);
+    position:relative; transition: transform .35s ease, box-shadow .35s ease;
+  }
+  .polaroid:nth-child(6n+1){ transform: rotate(-4deg); }
+  .polaroid:nth-child(6n+2){ transform: rotate(3deg); }
+  .polaroid:nth-child(6n+3){ transform: rotate(-2deg); }
+  .polaroid:nth-child(6n+4){ transform: rotate(4deg); }
+  .polaroid:nth-child(6n+5){ transform: rotate(-3deg); }
+  .polaroid:nth-child(6n+6){ transform: rotate(2deg); }
+  .polaroid:hover{ transform: rotate(0deg) scale(1.06); box-shadow: 0 20px 36px rgba(0,0,0,0.55); z-index:5; }
+
+  .photo-frame{ position:relative; width:100%; aspect-ratio: 1/1; background:#0f0a17; overflow:hidden; border-radius:1px; }
+  .photo-frame img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .photo-placeholder{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+    background: linear-gradient(150deg, #3a2a52, #1b1128);
+    color: var(--lavender-soft); font-family: var(--ui);
+  }
+  .photo-placeholder svg{ width:26px; height:26px; opacity:0.65; }
+  .photo-placeholder span{ font-size:9px; letter-spacing:0.08em; text-transform:uppercase; opacity:0.7; }
+
+  .polaroid-caption{
+    font-family: var(--hand); color:#2c2038; font-size: 15px; text-align:center;
+    margin-top:10px; line-height:1.25;
+  }
+
+  .washi{
+    position:absolute; top:-10px; left:50%; transform: translateX(-50%) rotate(-4deg);
+    width:52px; height:18px; background: rgba(201,169,224,0.55);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+  }
+  .polaroid:nth-child(3n) .washi{ background: rgba(205,168,106,0.5); transform: translateX(-50%) rotate(5deg); }
+
+  .paper-sheet{
+    max-width: 660px; margin: 0 auto; background: var(--paper);
+    color:#2b2038; border-radius: 2px;
+    padding: 50px clamp(24px,5vw,64px) 56px;
+    box-shadow: 0 30px 70px var(--paper-shadow), 0 0 0 1px rgba(0,0,0,0.06);
+    position:relative; transform: rotate(-0.6deg);
+    background-image:
+      linear-gradient(180deg, rgba(0,0,0,0.02), transparent 8%),
+      radial-gradient(circle at 8% 12%, rgba(150,120,60,0.08), transparent 30%),
+      radial-gradient(circle at 92% 85%, rgba(150,120,60,0.08), transparent 30%);
+  }
+  .paper-clip{
+    position:absolute; top:-18px; left:34px; width:34px; height:52px;
+    border: 4px solid #b9c1c9; border-radius: 16px 16px 0 0 / 20px 20px 0 0;
+    border-bottom:none; opacity:0.85; transform: rotate(-8deg);
+    filter: drop-shadow(0 4px 4px rgba(0,0,0,0.35));
+  }
+
+  .letter-greeting{
+    font-family: var(--serif-head); font-weight:600; font-size: clamp(24px,3vw,30px);
+    color:#3a2a52; margin-bottom: 22px;
+  }
+  .letter-body p{
+    font-family: var(--serif-body); font-size: 17px; line-height:1.9; margin-bottom: 18px; color:#2b2038;
+  }
+  .letter-body strong{ font-family: var(--serif-head); font-weight:700; color:#5a3a7a; }
+  .letter-close{ font-family: var(--serif-head); font-size: 22px; font-weight:600; color:#4a2f6c; margin-top: 6px; }
+
+  .notes-row{
+    display:flex; flex-wrap:wrap; gap:16px; justify-content:center; max-width:900px;
+    margin: 44px auto 0;
+  }
+  .sticky-note{
+    font-family: var(--hand); font-size: 17px; color:#2b2038;
+    background: var(--paper); padding: 12px 18px; border-radius:2px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.35);
+    display:flex; align-items:center; gap:6px;
+  }
+  .sticky-note:nth-child(4n+1){ transform: rotate(-5deg); }
+  .sticky-note:nth-child(4n+2){ transform: rotate(4deg); }
+  .sticky-note:nth-child(4n+3){ transform: rotate(-2deg); }
+  .sticky-note:nth-child(4n+4){ transform: rotate(3deg); }
+
+  .page4-continue{ display:flex; justify-content:center; margin-top: 54px; }
+
+  /* ============ PAGE 5 : FINAL ============ */
+  .final-wrap{ max-width: 620px; text-align:center; }
+  .final-strip{ display:flex; justify-content:center; gap:14px; margin-bottom: 30px; flex-wrap:wrap; }
+  .final-strip .polaroid{ width:74px; padding:6px 6px 10px; }
+  .final-strip .polaroid:nth-child(odd){ transform: rotate(-6deg); }
+  .final-strip .polaroid:nth-child(even){ transform: rotate(6deg); }
+
+  .final-heading{
+    font-family: var(--serif-head); font-weight:600; font-size: clamp(30px,5vw,46px);
+    color: var(--warm-white); margin-bottom:26px; letter-spacing:0.01em;
+  }
+  .final-msg p{
+    font-size: 16.5px; line-height:1.85; color: var(--warm-white-dim); margin-bottom:16px; white-space:pre-line;
+  }
+  .final-msg strong{ color: var(--gold-soft); font-family: var(--serif-head); font-weight:600; font-size:1.08em; }
+
+  .fade-in-slow{ animation: fadeInSlow 2.2s ease both; }
+  @keyframes fadeInSlow{ from{ opacity:0; } to{ opacity:1; } }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 640px){
+    .page{ padding: 6vh 5vw; }
+    .warning-card{ padding: 36px 24px 30px; }
+    .bouquet-stage{ width:240px; height:260px; }
+    .desk{ padding: 34px 14px 44px; border-radius: 14px; }
+    .gallery{ grid-template-columns: repeat(auto-fill, minmax(104px,1fr)); gap:16px 12px; }
+    .paper-sheet{ padding: 36px 20px 40px; }
+    .letter-body p{ font-size:15.5px; }
+  }
+
+  .scroll-hint{
+    position:absolute; bottom:18px; left:50%; transform: translateX(-50%);
+    font-family: var(--ui); font-size:10px; letter-spacing:0.3em; text-transform:uppercase;
+    color: var(--gold-line); opacity:0.6;
+  }
+</style>
+</head>
+<body>
+
+<div id="particles"></div>
+<div class="vignette"></div>
+<audio id="bgAudio" src="birthday-music.mp3" autoplay loop preload="auto"></audio>
+
+<!-- ================= PAGE 1 : WARNING ================= -->
+<section class="page active" id="page1">
+  <div class="warning-card">
+    <div class="warning-icon">⚠️</div>
+    <h1>Birthday Warning</h1>
+    <p class="warning-sub">This website may cause:</p>
+    <ul class="warning-list">
+      <li>Random smiling.</li>
+      <li>Mild embarrassment.</li>
+      <li>"Why did you spend so much time making this?"</li>
+      <li>A few emotional moments.</li>
+    </ul>
+    <p style="font-size:14px; color:var(--warm-white-dim); margin-bottom:26px;">Continue at your own risk.</p>
+    <div class="warning-btns">
+      <button class="btn btn-gold" id="yesBtn">YES 😌</button>
+      <button class="btn btn-flip" id="noBtn">NO 🙃</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE 2 : TEASE ================= -->
+<section class="page" id="page2">
+  <div class="tease-wrap">
+    <div class="eyebrow">One Question</div>
+    <p>Ek question...<br>Sach sach bata...<br>Kya tujhe seriously laga tha ki main sirf "Happy Birthday" text bhejunga? 😂</p>
+    <button class="btn btn-gold" onclick="goTo(3)">Continue</button>
+  </div>
+</section>
+
+<!-- ================= PAGE 3 : BOUQUET ================= -->
+<section class="page" id="page3">
+  <div class="bouquet-wrap">
+    <p class="bouquet-intro">Since we're miles apart today...<br>I couldn't hand these to you in person.<br>So here's a bouquet from me to you. 💜</p>
+
+    <div class="bouquet-stage" id="bouquetStage">
+      <svg viewBox="0 0 300 320">
+        <!-- wrapping paper -->
+        <polygon class="wrap-fold" points="100,190 200,190 235,300 65,300" fill="#0d0b10" stroke="#1c1820" stroke-width="1"></polygon>
+        <polygon class="wrap-fold" style="animation-delay:1.65s" points="90,195 210,195 225,230 75,230" fill="#141117" opacity="0.9"></polygon>
+
+        <!-- stems hint -->
+        <g stroke="#3c6b4a" stroke-width="2" opacity="0.5" class="wrap-fold" style="animation-delay:1.2s">
+          <line x1="150" y1="185" x2="150" y2="150"></line>
+        </g>
+
+        <!-- baby's breath -->
+        <g fill="#f4ecda">
+          <circle class="flower" style="animation-delay:.05s" cx="95" cy="150" r="3.5"></circle>
+          <circle class="flower" style="animation-delay:.15s" cx="205" cy="148" r="3.5"></circle>
+          <circle class="flower" style="animation-delay:.25s" cx="115" cy="120" r="3"></circle>
+          <circle class="flower" style="animation-delay:.35s" cx="188" cy="118" r="3"></circle>
+          <circle class="flower" style="animation-delay:.45s" cx="150" cy="98" r="3"></circle>
+          <circle class="flower" style="animation-delay:.5s" cx="130" cy="165" r="2.6"></circle>
+          <circle class="flower" style="animation-delay:.55s" cx="172" cy="163" r="2.6"></circle>
+        </g>
+
+        <!-- lavender sprigs -->
+        <g fill="#c6a9e0">
+          <g class="flower" style="animation-delay:.3s">
+            <circle cx="80" cy="175" r="4"></circle><circle cx="80" cy="167" r="3.4"></circle><circle cx="80" cy="160" r="2.8"></circle>
+          </g>
+          <g class="flower" style="animation-delay:.4s">
+            <circle cx="222" cy="172" r="4"></circle><circle cx="222" cy="164" r="3.4"></circle><circle cx="222" cy="157" r="2.8"></circle>
+          </g>
+          <g class="flower" style="animation-delay:.5s">
+            <circle cx="150" cy="130" r="4"></circle><circle cx="150" cy="122" r="3.4"></circle><circle cx="150" cy="115" r="2.8"></circle>
+          </g>
+        </g>
+
+        <!-- deep purple roses -->
+        <g>
+          <g class="flower" style="animation-delay:.15s" transform="translate(150,155)">
+            <circle r="20" fill="#3d2560"></circle>
+            <circle r="14" fill="#4d2f78"></circle>
+            <circle r="8" fill="#61399a"></circle>
+            <circle r="3" fill="#7a4cba"></circle>
+          </g>
+          <g class="flower" style="animation-delay:.35s" transform="translate(110,168)">
+            <circle r="15" fill="#3d2560"></circle>
+            <circle r="10" fill="#4d2f78"></circle>
+            <circle r="5" fill="#61399a"></circle>
+          </g>
+          <g class="flower" style="animation-delay:.45s" transform="translate(192,166)">
+            <circle r="15" fill="#3d2560"></circle>
+            <circle r="10" fill="#4d2f78"></circle>
+            <circle r="5" fill="#61399a"></circle>
+          </g>
+          <g class="flower" style="animation-delay:.6s" transform="translate(150,190)">
+            <circle r="13" fill="#472a6e"></circle>
+            <circle r="8" fill="#59358c"></circle>
+            <circle r="4" fill="#6d42ac"></circle>
+          </g>
+        </g>
+
+        <!-- ribbon -->
+        <path class="ribbon-path" d="M75,235 Q150,270 225,235 M75,235 Q150,205 225,235" fill="none" stroke="#8a4fb0" stroke-width="6" stroke-linecap="round"></path>
+        <g class="ribbon-bow" transform="translate(150,235)">
+          <path d="M0,0 C-22,-16 -34,4 0,0 C-34,-4 -22,16 0,0" fill="#8a4fb0"></path>
+          <path d="M0,0 C22,-16 34,4 0,0 C34,-4 22,16 0,0" fill="#9d5ec2"></path>
+          <circle r="5" fill="#c6a9e0"></circle>
+        </g>
+
+        <!-- tag -->
+        <g class="tag-group" transform="translate(205,245)">
+          <line x1="0" y1="0" x2="8" y2="-14" stroke="#c6a9e0" stroke-width="1"></line>
+          <rect x="4" y="-46" width="66" height="34" rx="3" fill="#f4ecda" stroke="#cda86a" stroke-width="1" transform="rotate(-6 4 -46)"></rect>
+          <text x="10" y="-25" class="tag-text" transform="rotate(-6 4 -46)">Happy Birthday,</text>
+          <text x="20" y="-13" class="tag-text" transform="rotate(-6 4 -46)">Channa 💜</text>
+        </g>
+      </svg>
+    </div>
+
+    <p class="bouquet-outro">Maybe they're digital...<br>But the thought behind them isn't.</p>
+    <div style="margin-top:32px;">
+      <button class="btn btn-gold" onclick="goTo(4)">Continue</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE 4 : JOURNAL ================= -->
+<section class="page" id="page4">
+  <div class="desk">
+    <div class="journal-heading">Dear Channa, 💜</div>
+
+    <div class="gallery" id="galleryTop"></div>
+
+    <div class="paper-sheet">
+      <div class="paper-clip"></div>
+      <div class="letter-greeting">Dear Channa, 💜</div>
+      <div class="letter-body">
+        <p>Mujhe pata hai yeh sab bahut dramatic aur movie-types lag raha hoga... but kya karoon, aadat se majboor hoon. 😌</p>
+        <p>Aur haan, jo bhi yahan likha hai na... kisi se likhvaya nahi hai. Khud baith ke likha hai, toh grammar judge mat karna. 😌😂</p>
+        <p>Waise ek baat to maanni padegi... life bhi na kitni ajeeb hoti hai. Kaise tujhe mere jaisa handsome, sexy, hot banda mil gaya. 😂😂</p>
+        <p>Haan toh...</p>
+        <p>Dono ko apni-apni movie ka main character banna hai. Dono ke opinions bhi itne alag hote hain ki kabhi-kabhi lagta hai debate competition chal raha hai. 😂</p>
+        <p>Lekin ek cheez jo main hamesha bolunga...</p>
+        <p>Tu genuinely <strong>beauty with brains</strong> hai.</p>
+        <p>Aur tere legendary dialogues...</p>
+        <p>"Jack of all trades, master of none, but better than master of one."</p>
+        <p>Aur obviously...</p>
+        <p>"People don't do drugs... people do me." 🤦😂</p>
+        <p>Sach bolun toh, abhi main yeh nahi bolunga ki humari journey bahut lambi ho gayi hai, kyunki yeh toh bas shuruaat hai.</p>
+        <p>Abhi toh main <strong>keeda</strong> hoon... aur yeh keeda itni jaldi jaane wala bhi nahi hai. 😌</p>
+        <p>Abhi toh college ki bahut saari masti baaki hai. Bahut saare random plans, bahut saari bakchodi, bahut saari yaadein banana baaki hain.</p>
+        <p>Uske baad teri shaadi hogi...</p>
+        <p>Phir tere bachche honge...</p>
+        <p>Aur un bachchon ko bigaadne ki zimmedaari officially meri hogi. 😂</p>
+        <p>Ab tune ek keeda paal hi liya hai...</p>
+        <p>Ab bhugat. 😌😂</p>
+        <p>Anyways...</p>
+        <p>Jokes apart.</p>
+        <p>Main bas yahi wish karta hoon ki tu hamesha khush rahe, healthy rahe, jo bhi sapne dekhe hain woh poore kare, aur life tujhe har woh cheez de jo tu deserve karti hai.</p>
+        <p>Haan, buddhi toh thodi-thodi ho hi rahi hai tu... but chalta hai. 😌😂</p>
+        <p>Aur thank you... for being the person you are. For all the conversations, the laughter, the memories, and for making college life a lot more fun than it would've been otherwise.</p>
+        <p>Baaki emotional cheezein kabhi aur...</p>
+        <p>Aaj ke liye bas itna hi.</p>
+        <p class="letter-close"><strong>Wishing you a very, very, very Happy 20th Birthday, Channa! 💜🎂</strong></p>
+        <p style="margin-top:10px;">Stay exactly the way you are... bas thoda kam pareshan kiya kar. 😌😂</p>
+      </div>
+    </div>
+
+    <div class="notes-row" id="notesRow"></div>
+
+    <div class="gallery" id="galleryBottom" style="margin-top:40px;"></div>
+
+    <div class="page4-continue">
+      <button class="btn btn-gold" onclick="goTo(5)">Continue</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE 5 : FINAL ================= -->
+<section class="page" id="page5">
+  <div class="final-wrap">
+    <div class="final-strip" id="finalStrip"></div>
+    <h1 class="final-heading">Happy 20th Birthday, Channa 💜</h1>
+    <div class="final-msg">
+      <p><strong>Bas itna hi meri taraf se... 💜</strong></p>
+      <p>I hope yeh chhoti si surprise tera birthday thoda sa aur special bana payi ho.</p>
+      <p>Waise mujhe pata hai tera din waise bhi kaafi accha hoga... bas socha usme meri taraf se bhi thodi si smile add kar doon. 😊</p>
+      <p>Thank you for taking the time to go through all of this. Agar isme se ek bhi cheez dekhkar tu hasi, smile ki, ya ek bhi memory yaad aayi... toh samajh lena meri mehnat successful ho gayi. 😌</p>
+      <p>Aur ek baar phir...</p>
+      <p><strong>Happy 20th Birthday, Channa! 💜🎂</strong></p>
+      <p>Khush reh, haste reh, aur bilkul aisi hi reh.</p>
+      <p style="margin-top:18px;"><strong>— Aayush 💜</strong></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // ---------- page navigation ----------
+  const bgAudio = document.getElementById('bgAudio');
+  window.addEventListener('load', ()=>{
+    if(bgAudio){
+      const playPromise = bgAudio.play();
+      if(playPromise !== undefined){
+        playPromise.catch(() => {
+          console.warn('Autoplay blocked; audio will start after interaction.');
+        });
+      }
+    }
+  });
+
+  function goTo(n){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    const target = document.getElementById('page'+n);
+    target.classList.add('active');
+    target.scrollTop = 0;
+    if(n===3) setTimeout(spawnPetals, 2050);
+  }
+
+  document.getElementById('yesBtn').addEventListener('click', ()=> goTo(2));
+
+  const noBtn = document.getElementById('noBtn');
+  let noFlipped = false;
+  noBtn.addEventListener('click', ()=>{
+    if(!noFlipped){
+      noFlipped = true;
+      noBtn.classList.add('flipped');
+      setTimeout(()=>{ noBtn.textContent = 'YES 😏'; }, 260);
+    } else {
+      goTo(2);
+    }
+  });
+
+  // ---------- ambient particles ----------
+  const particleHost = document.getElementById('particles');
+  const PARTICLE_COUNT = 34;
+  for(let i=0;i<PARTICLE_COUNT;i++){
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = 2 + Math.random()*4;
+    p.style.width = size+'px';
+    p.style.height = size+'px';
+    p.style.left = (Math.random()*100)+'vw';
+    p.style.setProperty('--drift', (Math.random()*60-30)+'px');
+    p.style.animationDuration = (14 + Math.random()*18)+'s';
+    p.style.animationDelay = (Math.random()*20)+'s';
+    particleHost.appendChild(p);
+  }
+
+  // ---------- falling petals on bouquet page ----------
+  function spawnPetals(){
+    const stage = document.getElementById('bouquetStage');
+    if(stage.dataset.done) return;
+    stage.dataset.done = '1';
+    for(let i=0;i<12;i++){
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+      petal.style.left = (90 + Math.random()*120)+'px';
+      petal.style.setProperty('--pdx', (Math.random()*80-40)+'px');
+      petal.style.setProperty('--prot', (Math.random()*360)+'deg');
+      petal.style.animationDuration = (2.2 + Math.random()*1.6)+'s';
+      petal.style.animationDelay = (Math.random()*1.4)+'s';
+      stage.appendChild(petal);
+    }
+  }
+
+  // ---------- polaroid photo placeholder builder ----------
+  const CAMERA_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.2"/></svg>';
+
+  function makePolaroid(filename, caption){
+    const wrap = document.createElement('div');
+    wrap.className = 'polaroid';
+    wrap.innerHTML = `
+      <div class="washi"></div>
+      <div class="photo-frame">
+        <img src="${filename}" alt="${caption}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-placeholder" style="display:none;">
+          ${CAMERA_SVG}
+          <span>Add photo</span>
+        </div>
+      </div>
+      <div class="polaroid-caption">${caption}</div>
+    `;
+    return wrap;
+  }
+
+  const captionsTop = [
+    "Still one of my favorite days.",
+    "We definitely weren't behaving like responsible adults here. 😂",
+    "This picture deserves an explanation... maybe not.",
+    "Another memory worth keeping.",
+    "POV: We somehow survived another day.",
+    "Core memory unlocked."
+  ];
+  const captionsBottom = [
+    "Photo proof.",
+    "Too many memories...",
+    "Chaos, as usual.",
+    "No context needed."
+  ];
+
+  const galleryTop = document.getElementById('galleryTop');
+  captionsTop.forEach((c,i)=> galleryTop.appendChild(makePolaroid(`photo-${i+1}.jpg`, c)));
+
+  const galleryBottom = document.getElementById('galleryBottom');
+  captionsBottom.forEach((c,i)=> galleryBottom.appendChild(makePolaroid(`photo-${i+7}.jpg`, c)));
+
+  const finalStrip = document.getElementById('finalStrip');
+  for(let i=0;i<4;i++) finalStrip.appendChild(makePolaroid(`photo-${i+11}.jpg`, ''));
+
+  // ---------- scattered handwritten notes ----------
+  const notes = [
+    "Certified Drama Queen 👑",
+    "Beauty with Brains 💜",
+    "Still blaming you for this 😂",
+    "Evidence Attached 📸",
+    "100% Chaotic Energy",
+    "Average Day? Definitely Not.",
+    "No Regrets... Maybe A Few 😌",
+    "Professional Bakchod.",
+    "Keeda Alert 🐛"
+  ];
+  const notesRow = document.getElementById('notesRow');
+  notes.forEach(n=>{
+    const el = document.createElement('div');
+    el.className = 'sticky-note';
+    el.textContent = n;
+    notesRow.appendChild(el);
+  });
+
+  // gentle fade for final page content
+  document.querySelector('.final-wrap').classList.add('fade-in-slow');
+</script>
+
+</body>
+</html>
