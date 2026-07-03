@@ -349,7 +349,7 @@
 
 <div id="particles"></div>
 <div class="vignette"></div>
-<audio id="bgAudio" src="birthday-music.mp3" autoplay loop preload="auto"></audio>
+<audio id="bgAudio" src="birthday-music.mp3" autoplay loop muted playsinline preload="auto"></audio>
 
 <!-- ================= PAGE 1 : WARNING ================= -->
 <section class="page active" id="page1">
@@ -543,16 +543,25 @@
 <script>
   // ---------- page navigation ----------
   const bgAudio = document.getElementById('bgAudio');
-  window.addEventListener('load', ()=>{
-    if(bgAudio){
-      const playPromise = bgAudio.play();
-      if(playPromise !== undefined){
-        playPromise.catch(() => {
-          console.warn('Autoplay blocked; audio will start after interaction.');
-        });
-      }
+  function tryPlayAudio(){
+    if(!bgAudio) return;
+    const playPromise = bgAudio.play();
+    if(playPromise !== undefined){
+      playPromise.catch(() => {
+        // Autoplay may be blocked until user interacts.
+      });
     }
+  }
+
+  window.addEventListener('load', ()=>{
+    tryPlayAudio();
   });
+
+  window.addEventListener('click', ()=>{
+    if(!bgAudio) return;
+    bgAudio.muted = false;
+    tryPlayAudio();
+  }, { once: true });
 
   function goTo(n){
     document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
