@@ -343,12 +343,26 @@
     font-family: var(--ui); font-size:10px; letter-spacing:0.3em; text-transform:uppercase;
     color: var(--gold-line); opacity:0.6;
   }
+  #audioPrompt{
+    position:fixed; inset:0; z-index:20; display:flex; align-items:center; justify-content:center;
+    padding: 28px; background: rgba(0,0,0,0.78); color: var(--warm-white); text-align:center;
+    backdrop-filter: blur(8px); opacity:0; visibility:hidden; transition: opacity .25s ease, visibility .25s ease;
+  }
+  #audioPrompt.visible{ opacity:1; visibility:visible; }
+  #audioPrompt button{ margin-top:18px; }
 </style>
 </head>
 <body>
 
 <div id="particles"></div>
 <div class="vignette"></div>
+<div id="audioPrompt">
+  <div>
+    <div style="font-size:18px; margin-bottom:12px;">Birthday music is ready!</div>
+    <div style="max-width:320px; margin:0 auto; opacity:.85; line-height:1.5;">If the music did not start automatically, tap anywhere or press the button below to enable it.</div>
+    <button class="btn btn-gold" id="audioEnableBtn">Play Music</button>
+  </div>
+</div>
 <audio id="bgAudio" src="birthday-music.mp3" autoplay loop muted playsinline preload="auto"></audio>
 
 <!-- ================= PAGE 1 : WARNING ================= -->
@@ -543,25 +557,55 @@
 <script>
   // ---------- page navigation ----------
   const bgAudio = document.getElementById('bgAudio');
+  const audioPrompt = document.getElementById('audioPrompt');
+  const audioEnableBtn = document.getElementById('audioEnableBtn');
+
+  function showAudioPrompt(){
+    if(!audioPrompt) return;
+    audioPrompt.classList.add('visible');
+  }
+
+  function hideAudioPrompt(){
+    if(!audioPrompt) return;
+    audioPrompt.classList.remove('visible');
+  }
+
   function tryPlayAudio(){
     if(!bgAudio) return;
     const playPromise = bgAudio.play();
     if(playPromise !== undefined){
       playPromise.catch(() => {
-        // Autoplay may be blocked until user interacts.
+        showAudioPrompt();
       });
     }
   }
 
+  function playAudio(){
+    if(!bgAudio) return;
+    bgAudio.muted = false;
+    const playPromise = bgAudio.play();
+    if(playPromise !== undefined){
+      playPromise.then(()=> hideAudioPrompt()).catch(() => showAudioPrompt());
+    }
+  }
+
   window.addEventListener('load', ()=>{
+    bgAudio.muted = true;
     tryPlayAudio();
   });
 
   window.addEventListener('click', ()=>{
-    if(!bgAudio) return;
-    bgAudio.muted = false;
-    tryPlayAudio();
+    playAudio();
   }, { once: true });
+
+  audioEnableBtn?.addEventListener('click', (event)=>{
+    event.stopPropagation();
+    playAudio();
+  });
+
+  bgAudio?.addEventListener('playing', ()=>{
+    hideAudioPrompt();
+  });
 
   function goTo(n){
     document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
